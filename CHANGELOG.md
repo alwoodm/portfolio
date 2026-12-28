@@ -14,6 +14,7 @@
   `next-sitemap` to keep directives valid in production.
 - Fixed the Docker build by allowing the `sharp` and `unrs-resolver` install scripts, and pinned pnpm
   in `package.json` for local work, CI, and Docker.
+- Fixed the container port to 3000 so a custom `PORT` only changes the host port.
 
 ---
 
