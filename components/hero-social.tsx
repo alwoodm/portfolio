@@ -51,7 +51,7 @@ export function HeroSocial({
               aria-label={link.label}
               className={cn(
                 buttonVariants({ variant: 'outline', size: 'icon' }),
-                'bg-card text-foreground hover:bg-card h-10 w-10 shadow-md sm:h-12 sm:w-12',
+                'bg-card text-foreground hover:bg-card h-11 w-11 shadow-md sm:h-12 sm:w-12',
               )}
               href={link.href}
               rel="noreferrer"

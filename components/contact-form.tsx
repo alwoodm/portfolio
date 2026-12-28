@@ -142,6 +142,7 @@ export function ContactForm() {
           <Input
             required
             autoComplete="name"
+            className="h-11 md:h-9"
             id="contact-name"
             name="name"
             placeholder="Your name"
@@ -152,6 +153,7 @@ export function ContactForm() {
           <Input
             required
             autoComplete="email"
+            className="h-11 md:h-9"
             id="contact-email"
             name="email"
             placeholder="you@example.com"
@@ -161,7 +163,13 @@ export function ContactForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="contact-subject">Subject</Label>
-        <Input required id="contact-subject" name="subject" placeholder="Let's collaborate" />
+        <Input
+          required
+          className="h-11 md:h-9"
+          id="contact-subject"
+          name="subject"
+          placeholder="Let's collaborate"
+        />
       </div>
       <div className="space-y-2">
         <Label htmlFor="contact-message">Message</Label>
@@ -176,7 +184,7 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-3">
         <Button
           className={cn(
-            'group gap-2 transition-all duration-300',
+            'group h-11 gap-2 transition-all duration-300 md:h-9',
             isError && 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
             isSuccess && 'bg-primary text-primary-foreground',
             (isSuccess || isError) && 'shadow-md shadow-black/10',
