@@ -12,6 +12,12 @@
   clean by stripping markdown in page summaries and JSON-LD.
 - Replaced the static robots.txt with a Next.js robots route and disabled robots generation in
   `next-sitemap` to keep directives valid in production.
+- Fixed the Docker build by allowing the `sharp` and `unrs-resolver` install scripts, and pinned pnpm
+  in `package.json` for local work, CI, and Docker.
+- Passed `NEXT_PUBLIC_APP_URL` to the Docker build so canonical, Open Graph, sitemap, and robots URLs
+  use the real domain.
+- Replaced `next-sitemap` with `app/sitemap.ts`, which lists only the pages.
+- Fixed the container port to 3000 so a custom `PORT` only changes the host port.
 
 ---
 

@@ -63,6 +63,13 @@ Set these in `.env`. Start with `PORT=3000` and
 `RESEND_API_KEY=`, `RESEND_FROM_EMAIL=`, and optionally `RESEND_FORWARD_TO=` using
 [Resend](https://resend.com). The content update API uses `ADMIN_TOKEN=`.
 
+In Docker, `PORT` sets the port on the host. The site address is written into the pages during the
+build, so rebuild after changing `NEXT_PUBLIC_APP_URL`:
+
+```bash
+docker compose up -d --build
+```
+
 ## 🧰 Development commands
 
 Use `pnpm dev` to start the dev server. Run `pnpm lint` to check ESLint and

@@ -2,10 +2,13 @@ services:
   web:
     build:
       context: .
+      args:
+        - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
     env_file:
       - .env
     environment:
-      - PORT=${PORT:-3000}
+      # Overrides PORT from .env, which only sets the port on the host
+      - PORT=3000
       - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
       - HOSTNAME=0.0.0.0
     ports:
