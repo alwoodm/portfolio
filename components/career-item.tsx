@@ -45,7 +45,7 @@ export function CareerItem({ delay, isLast, item }: CareerItemProps) {
             {item.role},{' '}
             <a
               className="text-primary underline-offset-4 hover:underline"
-              href={item.companyUrl}
+              href={item.companyUrl ?? undefined}
               rel="noreferrer noopener"
               target="_blank"
             >

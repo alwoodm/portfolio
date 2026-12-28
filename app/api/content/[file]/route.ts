@@ -3,13 +3,13 @@ import path from 'node:path';
 
 import { revalidatePath } from 'next/cache';
 
+import { findContentError, isContentFile } from '@/lib/content-schemas';
+
 import type { NextRequest } from 'next/server';
 
 export const runtime = 'nodejs';
 
 const SERVICE_ERROR = 'Sorry, something went wrong. Please try again later.';
-
-const ALLOWED_FILES = new Set(['home', 'about', 'skills', 'career', 'projects', 'contact', 'seo']);
 
 const REVALIDATE_PATHS: Record<string, string> = {
   home: '/',
@@ -20,13 +20,9 @@ const REVALIDATE_PATHS: Record<string, string> = {
   contact: '/contact',
 };
 
-const isPlainObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
 const getFilePath = (file: string) => path.join(process.cwd(), 'data', `${file}.json`);
 
-const getAllowedFile = (file: string | undefined) =>
-  file && ALLOWED_FILES.has(file) ? file : null;
+const getAllowedFile = (file: string | undefined) => (file && isContentFile(file) ? file : null);
 
 export async function GET(_: NextRequest, context: { params: Promise<{ file: string }> }) {
   const { file: rawFile } = await context.params;
@@ -77,8 +73,9 @@ export async function POST(request: NextRequest, context: { params: Promise<{ fi
     return Response.json({ error: 'Please provide valid JSON.' }, { status: 400 });
   }
 
-  if (!isPlainObject(payload)) {
-    return Response.json({ error: 'Payload must be a JSON object.' }, { status: 400 });
+  const contentError = findContentError(file, payload);
+  if (contentError) {
+    return Response.json({ error: `Content not saved. ${contentError}` }, { status: 400 });
   }
 
   try {

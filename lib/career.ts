@@ -2,7 +2,7 @@ export type CareerTimelineItem = Readonly<{
   period: string;
   role: string;
   company: string;
-  companyUrl: string;
+  companyUrl?: string | null;
   description: string;
   isActive: boolean;
 }>;

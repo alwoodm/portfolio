@@ -1,7 +1,7 @@
 export type AboutListItem = Readonly<{
   label: string;
   iconId: string;
-  level?: string;
+  level?: string | null;
 }>;
 
 export type AboutInfoBlock = Readonly<{
