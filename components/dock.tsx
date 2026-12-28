@@ -9,20 +9,21 @@ import {
   type MotionValue,
   type SpringOptions,
 } from 'motion/react';
+import Link from 'next/link';
 import React, { Children, cloneElement, useEffect, useMemo, useRef, useState } from 'react';
+
+import { cn } from '@/lib/utils';
 
 export type DockItemData = {
   icon: React.ReactNode;
-  label: React.ReactNode;
-  onClick: () => void;
-  className?: string;
-  ariaLabel?: string;
+  label: string;
+  href: string;
+  isActive: boolean;
 };
 
 export type DockProps = Readonly<{
   items: DockItemData[];
   className?: string;
-  containerClassName?: string;
   position?: 'bottom' | 'top';
   distance?: number;
   panelHeight?: number;
@@ -33,10 +34,10 @@ export type DockProps = Readonly<{
 }>;
 
 type DockItemProps = Readonly<{
-  ariaLabel?: string;
-  className?: string;
   children: React.ReactNode;
-  onClick?: () => void;
+  href: string;
+  isActive: boolean;
+  label: string;
   mouseX: MotionValue<number>;
   spring: SpringOptions;
   distance: number;
@@ -44,18 +45,20 @@ type DockItemProps = Readonly<{
   magnification: number;
 }>;
 
+const MotionLink = motion.create(Link);
+
 function DockItem({
-  ariaLabel,
   children,
-  className = '',
-  onClick,
+  href,
+  isActive,
+  label,
   mouseX,
   spring,
   distance,
   magnification,
   baseItemSize,
 }: DockItemProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLAnchorElement>(null);
   const isHovered = useMotionValue(0);
 
   const mouseDistance = useTransform(mouseX, (val) => {
@@ -74,19 +77,21 @@ function DockItem({
   const size = useSpring(targetSize, spring);
 
   return (
-    <motion.div
+    <MotionLink
       ref={ref}
-      aria-haspopup="true"
-      aria-label={ariaLabel}
-      className={`border-border bg-background/90 text-foreground relative inline-flex items-center justify-center rounded-full border-2 shadow-md backdrop-blur ${className}`}
-      role="button"
+      aria-current={isActive ? 'page' : undefined}
+      aria-label={label}
+      className={cn(
+        'border-border bg-background/90 text-foreground relative inline-flex items-center justify-center rounded-full border-2 shadow-md backdrop-blur',
+        'focus-visible:outline-ring transition-[box-shadow,border-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-4',
+        isActive && 'border-primary ring-primary/60 ring-2',
+      )}
+      href={href}
       style={{
         width: size,
         height: size,
       }}
-      tabIndex={0}
       onBlur={() => isHovered.set(0)}
-      onClick={onClick}
       onFocus={() => isHovered.set(1)}
       onHoverEnd={() => isHovered.set(0)}
       onHoverStart={() => isHovered.set(1)}
@@ -98,7 +103,7 @@ function DockItem({
             })
           : child,
       )}
-    </motion.div>
+    </MotionLink>
   );
 }
 
@@ -154,7 +159,6 @@ function DockIcon({ children, className = '' }: DockIconProps) {
 export default function Dock({
   items,
   className = '',
-  containerClassName = '',
   position = 'bottom',
   spring = { mass: 0.1, stiffness: 150, damping: 12 },
   magnification = 70,
@@ -177,13 +181,11 @@ export default function Dock({
 
   return (
     <motion.div
-      className={`relative flex w-full max-w-full items-center justify-center px-2 ${containerClassName}`}
+      className="relative flex w-full max-w-full items-center justify-center px-2"
       style={{ height, scrollbarWidth: 'none' }}
     >
       <motion.div
-        aria-label="Application dock"
         className={`border-border bg-background/70 text-foreground absolute left-1/2 flex w-fit -translate-x-1/2 transform gap-4 rounded-2xl border-2 px-4 backdrop-blur ${panelPadding} ${panelPosition} ${className}`}
-        role="toolbar"
         style={{ height: panelHeight }}
         onMouseLeave={() => {
           isHovered.set(0);
@@ -194,17 +196,17 @@ export default function Dock({
           mouseX.set(pageX);
         }}
       >
-        {items.map((item, index) => (
+        {items.map((item) => (
           <DockItem
-            key={index}
-            ariaLabel={item.ariaLabel ?? (typeof item.label === 'string' ? item.label : undefined)}
+            key={item.href}
             baseItemSize={baseItemSize}
-            className={item.className}
             distance={distance}
+            href={item.href}
+            isActive={item.isActive}
+            label={item.label}
             magnification={magnification}
             mouseX={mouseX}
             spring={spring}
-            onClick={item.onClick}
           >
             <DockIcon>{item.icon}</DockIcon>
             <DockLabel position={position}>{item.label}</DockLabel>

@@ -52,7 +52,7 @@ export default async function Home() {
   const typingDelayMs = Math.round((socialDelay + socialSequenceDuration) * 1000);
 
   return (
-    <main className="flex min-h-[calc(100svh-96px)] flex-col items-center justify-center px-6 sm:min-h-[calc(100svh-112px)] sm:px-10 lg:-translate-y-14">
+    <main className="flex min-h-[calc(100svh-96px)] flex-col items-center justify-center px-6 pt-16 pb-4 sm:px-10 md:min-h-[calc(100svh-112px)] md:py-0 lg:-translate-y-14">
       <div className="mx-auto grid w-full grid-cols-1 items-center gap-8 sm:gap-10 md:w-[70%] lg:w-[70%] lg:grid-cols-2 lg:gap-16">
         <AnimatedContent
           animateOpacity

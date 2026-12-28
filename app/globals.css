@@ -227,10 +227,10 @@
   }
 }
 
-@keyframes dock-appear {
+@keyframes mobile-nav-appear {
   0% {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
@@ -282,16 +282,13 @@
     animation: skills-loop 32s linear infinite;
   }
 
-  .dock-appear {
-    opacity: 0;
-    animation: dock-appear 0.3s ease forwards;
+  .mobile-nav-appear {
+    animation: mobile-nav-appear 0.3s ease backwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .dock-appear {
-      opacity: 1;
+    .mobile-nav-appear {
       animation: none;
-      transform: none;
     }
   }
 
