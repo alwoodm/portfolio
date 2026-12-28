@@ -11,7 +11,7 @@ export function MobileNav({ items }: MobileNavProps) {
   return (
     <nav
       aria-label="Main"
-      className="mobile-nav-appear pointer-events-none fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 px-3 md:hidden"
+      className="mobile-nav-appear pointer-events-none fixed inset-x-0 bottom-0 z-40 bg-linear-to-t from-white from-30% to-transparent px-3 pt-6 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden dark:from-black"
     >
       <ul className="border-border bg-background/90 pointer-events-auto mx-auto flex max-w-md rounded-2xl border-2 px-1 py-2 backdrop-blur">
         {items.map((item) => (

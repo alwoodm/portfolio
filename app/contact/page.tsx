@@ -56,7 +56,7 @@ export default async function ContactPage() {
                 <Mail className="h-4 w-4" />
                 {contact.badge}
               </Badge>
-              <h1 className="text-primary text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">
+              <h1 className="text-primary text-3xl leading-tight font-semibold max-md:text-balance sm:text-4xl lg:text-5xl">
                 {contact.title}
               </h1>
             </div>

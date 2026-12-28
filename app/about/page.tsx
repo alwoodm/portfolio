@@ -56,7 +56,7 @@ export default async function AboutPage() {
                 {badgeLabel}
               </Badge>
               <div className="space-y-3">
-                <h1 className="text-primary text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">
+                <h1 className="text-primary text-3xl leading-tight font-semibold max-md:text-balance sm:text-4xl lg:text-5xl">
                   {content.title}
                 </h1>
                 <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">

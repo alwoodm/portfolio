@@ -70,7 +70,7 @@ export default async function ProjectsPage() {
                 {projects.badge}
               </Badge>
               <div className="space-y-3">
-                <h1 className="text-primary text-3xl leading-tight font-semibold sm:text-4xl lg:text-5xl">
+                <h1 className="text-primary text-3xl leading-tight font-semibold max-md:text-balance sm:text-4xl lg:text-5xl">
                   {projects.title}
                 </h1>
                 <p className="text-muted-foreground text-base leading-relaxed sm:text-lg">
