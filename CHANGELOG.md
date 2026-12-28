@@ -16,6 +16,7 @@
   in `package.json` for local work, CI, and Docker.
 - Passed `NEXT_PUBLIC_APP_URL` to the Docker build so canonical, Open Graph, sitemap, and robots URLs
   use the real domain.
+- Replaced `next-sitemap` with `app/sitemap.ts`, which lists only the pages.
 - Fixed the container port to 3000 so a custom `PORT` only changes the host port.
 
 ---
