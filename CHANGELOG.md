@@ -12,6 +12,8 @@
   clean by stripping markdown in page summaries and JSON-LD.
 - Replaced the static robots.txt with a Next.js robots route and disabled robots generation in
   `next-sitemap` to keep directives valid in production.
+- Fixed the Docker build by allowing the `sharp` and `unrs-resolver` install scripts, and pinned pnpm
+  in `package.json` for local work, CI, and Docker.
 
 ---
 
