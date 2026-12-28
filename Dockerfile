@@ -13,6 +13,8 @@ RUN pnpm install --frozen-lockfile
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Next.js writes NEXT_PUBLIC_* values into the pages during the build
+ARG NEXT_PUBLIC_APP_URL=http://localhost:3000
 RUN pnpm run build
 
 FROM base AS runner
