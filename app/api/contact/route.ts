@@ -1,14 +1,16 @@
 import { Resend } from 'resend';
 
-type ContactPayload = Readonly<{
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}>;
+import { parseContactMessage } from '@/lib/contact-message';
+import { createRateLimiter } from '@/lib/rate-limit';
 
 const SERVICE_ERROR =
   'Sorry, something went wrong. Please try again later or use another contact method.';
+
+const isAllowedToSend = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 1000 });
+
+// Cloudflare sits in front of the site and puts the visitor address in its own header
+const getVisitorIp = (request: Request) =>
+  request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for') ?? 'unknown';
 
 const escapeHtml = (value: string) =>
   value
@@ -17,15 +19,6 @@ const escapeHtml = (value: string) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
-
-function isValidPayload(payload: ContactPayload) {
-  return (
-    payload.name.length > 0 &&
-    payload.email.length > 0 &&
-    payload.subject.length > 0 &&
-    payload.message.length > 0
-  );
-}
 
 export async function POST(request: Request) {
   const apiKey = process.env.RESEND_API_KEY ?? '';
@@ -36,15 +29,21 @@ export async function POST(request: Request) {
     return Response.json({ error: SERVICE_ERROR }, { status: 500 });
   }
 
-  let payload: ContactPayload | null = null;
-  try {
-    payload = (await request.json()) as ContactPayload;
-  } catch {
+  const payload = parseContactMessage(await request.json().catch(() => null));
+  if (!payload) {
     return Response.json({ error: 'Please provide valid contact details.' }, { status: 400 });
   }
 
-  if (!payload || !isValidPayload(payload)) {
-    return Response.json({ error: 'Please provide valid contact details.' }, { status: 400 });
+  if (payload.leaveEmpty) {
+    // Looks like a success, so the bot does not try again
+    return Response.json({ id: null });
+  }
+
+  if (!isAllowedToSend(getVisitorIp(request))) {
+    return Response.json(
+      { error: 'Too many messages. Please try again in a few minutes.' },
+      { status: 429 },
+    );
   }
 
   const safeName = escapeHtml(payload.name);

@@ -1,3 +1,5 @@
+export const MAX_MESSAGE_LENGTH = 5000;
+
 export type ContactEmail = Readonly<{
   label: string;
   iconId: string;
