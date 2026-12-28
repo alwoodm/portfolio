@@ -136,6 +136,8 @@ const config = [
       'import/order': 'off',
       'react/jsx-sort-props': 'off',
       'react-hooks/purity': 'off',
+      'react-hooks/set-state-in-effect': 'off',
+      '@typescript-eslint/consistent-type-imports': 'off',
       'sonarjs/prefer-read-only-props': 'off',
       'sonarjs/no-nested-conditional': 'off',
       'sonarjs/function-return-type': 'off',
