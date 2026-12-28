@@ -2,6 +2,7 @@
 
 import TextType from '@/components/animation/text-type';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { getArticle } from '@/lib/article';
 import { cn } from '@/lib/utils';
 
 type HeroTextProps = Readonly<{
@@ -54,7 +55,8 @@ export function HeroText({
         data-hero="role"
       >
         <span className="block">
-          I am a <span className="text-foreground font-semibold">{primaryRole}</span>
+          I am {getArticle(primaryRole)}{' '}
+          <span className="text-foreground font-semibold">{primaryRole}</span>
         </span>
         {typedRoles.length > 0 ? (
           <span className="block">

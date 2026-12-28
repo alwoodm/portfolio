@@ -72,7 +72,8 @@ docker compose up -d --build
 
 ## 🧰 Development commands
 
-Use `pnpm dev` to start the dev server. Run `pnpm lint` to check ESLint and
+Use `pnpm dev` to start the dev server. Run `pnpm test` for unit tests (Node 22.18 or newer).
+Run `pnpm lint` to check ESLint and
 `pnpm lint --fix` to auto-fix issues. For formatting, use `pnpm format:check` or
 `pnpm format` to write changes. Type checks run with `pnpm tsc --noEmit`, builds with
 `pnpm build`, and the production server with `pnpm start`.
