@@ -34,7 +34,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </CardContent>
       <CardFooter className="pt-1">
         {isLive ? (
-          <Button asChild className="group gap-0 text-white" size="sm">
+          <Button asChild className="group h-10 gap-0 text-white md:h-8" size="sm">
             <Link href={project.link ?? '#'} rel="noreferrer" target="_blank">
               Visit project
               <span className="inline-flex max-w-0 overflow-hidden opacity-0 transition-all duration-200 group-hover:ml-1 group-hover:max-w-[1rem] group-hover:opacity-100">
@@ -47,7 +47,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             aria-disabled="true"
             className={cn(
               buttonVariants({ size: 'sm', variant: 'outline' }),
-              'group border-border/60 bg-muted/60 text-muted-foreground hover:bg-muted/60 relative w-[8.5rem] cursor-not-allowed overflow-hidden shadow-none transition-[width] duration-200 group-hover:w-[9.75rem]',
+              'group border-border/60 bg-muted/60 text-muted-foreground hover:bg-muted/60 relative h-10 w-[8.5rem] cursor-not-allowed overflow-hidden shadow-none transition-[width] duration-200 group-hover:w-[9.75rem] md:h-8',
             )}
           >
             <span className="flex h-full w-full items-center justify-center whitespace-nowrap transition-transform duration-200 group-hover:-translate-y-full">

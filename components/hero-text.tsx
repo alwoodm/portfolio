@@ -38,7 +38,7 @@ export function HeroText({
         {intro}
       </p>
       <h1
-        className="text-foreground text-6xl leading-[0.95] font-semibold sm:text-6xl lg:text-7xl xl:text-8xl"
+        className="text-foreground text-[min(3.75rem,15.2vw)] leading-[0.95] font-semibold sm:text-6xl lg:text-7xl xl:text-8xl"
         data-hero="name"
       >
         <span className="optical-fix-lg block" data-letter={firstName[0]}>
@@ -51,7 +51,7 @@ export function HeroText({
         ) : null}
       </h1>
       <p
-        className="text-muted-foreground text-3xl leading-snug sm:text-3xl lg:text-4xl"
+        className="text-muted-foreground text-[min(1.5rem,5.6vw)] leading-snug sm:text-3xl lg:text-4xl"
         data-hero="role"
       >
         <span className="block">

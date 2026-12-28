@@ -96,7 +96,7 @@ export default async function RootLayout({
   const jsonLd = [personJsonLd, websiteJsonLd];
 
   return (
-    <html suppressHydrationWarning lang="en">
+    <html suppressHydrationWarning className="scroll-pb-28 md:scroll-pb-0" lang="en">
       <body className={`${fontSans.variable} ${fontMono.variable} antialiased`}>
         <script
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -109,10 +109,10 @@ export default async function RootLayout({
           defaultTheme="system"
         >
           <GridBackground fade={false}>
-            <div className="pt-24 sm:pt-28">{children}</div>
+            <div className="pb-24 md:pt-28 md:pb-0">{children}</div>
             <Navbar />
             <ModeToggle />
-            <Toaster />
+            <Toaster mobileOffset={{ bottom: 'calc(7rem + env(safe-area-inset-bottom))' }} />
           </GridBackground>
         </ThemeProvider>
       </body>
