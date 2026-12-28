@@ -102,7 +102,7 @@ export function SkillsRow({ children, className }: SkillsRowProps) {
         className={cn(
           'relative w-full pb-2',
           showLoop ? 'overflow-hidden' : 'overflow-x-auto',
-          '[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+          '[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden',
         )}
       >
         {showLoop ? (

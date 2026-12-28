@@ -21,6 +21,7 @@
 - Upgraded Next.js to 16.5.3 and React to 19.3.1 to fix known security issues.
 - Moved Docker and CI to Node 24, because Node 20 no longer gets security fixes, and added the tests to CI.
 - Updated indirect packages with known security issues.
+- Updated all packages to their newest minor and patch versions.
 - Replaced `next-sitemap` with `app/sitemap.ts`, which lists only the pages.
 - Fixed the container port to 3000 so a custom `PORT` only changes the host port.
 

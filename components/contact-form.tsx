@@ -95,7 +95,7 @@ export function ContactForm() {
     return () => globalThis.clearTimeout(timeoutId);
   }, [state.status]);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) {
