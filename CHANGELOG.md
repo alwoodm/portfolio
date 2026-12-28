@@ -5,6 +5,7 @@
 - Enabled Next.js standalone output mode and updated Dockerfile to copy `.next/static` separately, fixing 404 errors for static assets in Docker deployments.
 - Updated `docker-entrypoint.sh` to use `node server.js` and reduced image size from ~500MB to ~285MB.
 - Added `.env*` and `*.md` to `.dockerignore` for faster builds.
+- Added Dependabot for npm packages, GitHub Actions, and the Docker base image.
 - Removed mobile data-based lazy loading to keep animations and dock behavior consistent across devices.
 - Simplified dock reveal timing to a CSS-only fade-in without stateful delays.
 - Triggered section animations on page load so scroll pages reveal all content without scrolling.
