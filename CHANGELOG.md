@@ -16,6 +16,7 @@
   in `package.json` for local work, CI, and Docker.
 - Passed `NEXT_PUBLIC_APP_URL` to the Docker build so canonical, Open Graph, sitemap, and robots URLs
   use the real domain.
+- Upgraded Next.js to 16.5.3 and React to 19.3.1 to fix known security issues.
 - Replaced `next-sitemap` with `app/sitemap.ts`, which lists only the pages.
 - Fixed the container port to 3000 so a custom `PORT` only changes the host port.
 
