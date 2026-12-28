@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:20-alpine AS base
+FROM node:24-alpine AS base
 ENV NODE_ENV=production
 WORKDIR /app
 RUN apk add --no-cache libc6-compat \
