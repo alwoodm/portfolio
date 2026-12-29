@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { MAX_MESSAGE_LENGTH } from '@/lib/contact';
 import { cn } from '@/lib/utils';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
@@ -22,6 +23,7 @@ type ContactPayload = Readonly<{
   email: string;
   subject: string;
   message: string;
+  leaveEmpty: string;
 }>;
 
 const INITIAL_STATE: FormState = { status: 'idle', message: '' };
@@ -108,6 +110,7 @@ export function ContactForm() {
       email: String(data.get('email') ?? '').trim(),
       subject: String(data.get('subject') ?? '').trim(),
       message: String(data.get('message') ?? '').trim(),
+      leaveEmpty: String(data.get('leave-empty') ?? ''),
     };
 
     setState({ status: 'sending', message: '' });
@@ -136,6 +139,7 @@ export function ContactForm() {
       className="border-border/70 bg-card/90 w-full space-y-4 rounded-2xl border p-4 shadow-sm md:max-w-[520px] md:justify-self-start lg:max-w-[560px]"
       onSubmit={handleSubmit}
     >
+      <input aria-hidden hidden autoComplete="off" name="leave-empty" tabIndex={-1} type="text" />
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="contact-name">Name</Label>
@@ -168,6 +172,7 @@ export function ContactForm() {
         <Textarea
           required
           id="contact-message"
+          maxLength={MAX_MESSAGE_LENGTH}
           name="message"
           placeholder="Tell me about your idea."
           rows={6}

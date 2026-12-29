@@ -2,7 +2,7 @@ export type ProjectItem = Readonly<{
   title: string;
   description: string;
   tags: string[];
-  link?: string;
+  link?: string | null;
   isLive: boolean;
 }>;
 
