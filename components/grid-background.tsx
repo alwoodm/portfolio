@@ -15,21 +15,24 @@ const MIN_CELL_PX = 44;
 const MAX_CELL_PX = 56;
 const CELL_SHARE_OF_WIDTH = 0.12;
 
-// Browsers cut sizes down to small fractions, so without this 62px can become 61.98px
-const ROUNDING_MARGIN = 0.01;
+// Chrome cuts sizes down to small fractions, so without this 62px can become 61.98px
+const ROUNDING_MARGIN = 0.001;
 
-/** Rounds to whole screen pixels. A line between two pixels would be blurred or not drawn. */
-const snapToScreenPixels = (cssPixels: number) => {
-  const ratio = globalThis.devicePixelRatio;
-  const screenPixels = Math.max(1, Math.round(cssPixels * ratio));
-  return (screenPixels + ROUNDING_MARGIN) / ratio;
-};
+/**
+ * Browsers draw a 1px outline on whole screen pixels and report the width they really used.
+ * devicePixelRatio is not used here, because Firefox can report a false one for privacy.
+ */
+const measureLine = (grid: HTMLElement) =>
+  Number.parseFloat(getComputedStyle(grid).outlineWidth) || 1;
 
+/** Makes the cell a multiple of the line, so every line lands on whole screen pixels. */
 function updateGridSize(grid: HTMLElement) {
+  const line = measureLine(grid);
   const cell = document.documentElement.clientWidth * CELL_SHARE_OF_WIDTH;
   const clampedCell = Math.min(MAX_CELL_PX, Math.max(MIN_CELL_PX, cell));
-  grid.style.setProperty('--grid-size', `${snapToScreenPixels(clampedCell)}px`);
-  grid.style.setProperty('--grid-line', `${snapToScreenPixels(1)}px`);
+  const snappedCell = Math.round(clampedCell / line) * line;
+  grid.style.setProperty('--grid-size', `${snappedCell + ROUNDING_MARGIN}px`);
+  grid.style.setProperty('--grid-line', `${line}px`);
 }
 
 /** Calls back on resize, zoom, and when the window moves to a screen with another density. */
@@ -78,7 +81,7 @@ export function GridBackground({ children, fade = false }: GridBackgroundProps) 
       <div
         ref={gridRef}
         className={cn(
-          'pointer-events-none absolute inset-0',
+          'pointer-events-none absolute inset-0 outline-1 outline-transparent',
           '[--grid-line:1px] [--grid-size:clamp(44px,12vw,56px)]',
           '[background-size:var(--grid-size)_var(--grid-size)]',
           '[background-image:linear-gradient(to_right,#e4e4e7_var(--grid-line),transparent_var(--grid-line)),linear-gradient(to_bottom,#e4e4e7_var(--grid-line),transparent_var(--grid-line))]',
